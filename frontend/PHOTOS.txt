@@ -1,0 +1,26 @@
+pizza.jpg https://images.unsplash.com/photo-1565299624946-b28f40a0ae38
+burger.jpg https://images.unsplash.com/photo-1568901346375-23c9450c58cd
+curry.jpg https://images.unsplash.com/photo-1603894584373-5ac82b2ae398
+dosa.jpg https://images.unsplash.com/photo-1630383249896-424e482df921
+cake.jpg https://images.unsplash.com/photo-1578985545062-69928b1d9587
+noodles.jpg https://images.unsplash.com/photo-1569718212165-3a8278d5f624
+salad.jpg https://images.unsplash.com/photo-1512621776951-a57141f2eefd
+sushi.jpg https://images.unsplash.com/photo-1579871494447-9811cf80d66c
+pasta.jpg https://images.unsplash.com/photo-1473093295043-cdd812d0e601
+roll.jpg https://images.unsplash.com/photo-1626700051175-6818013e1d4f
+coffee.jpg https://images.unsplash.com/photo-1495474472287-4d71bcdd2085
+pizza2.jpg https://images.unsplash.com/photo-1574071318508-1cdbab80d002
+burger2.jpg https://images.unsplash.com/photo-1550547660-d9450f859349
+bowl.jpg https://images.unsplash.com/photo-1546069901-ba9599a7e63c
+indian.jpg https://images.unsplash.com/photo-1585937421612-70a008356fbe
+taco.jpg https://images.unsplash.com/photo-1565299585323-38d6b0865b47
+ice.jpg https://images.unsplash.com/photo-1563805042-7684c019e1cb
+naan.jpg https://images.unsplash.com/photo-1601050690597-df0568f70950
+rice.jpg https://images.unsplash.com/photo-1589302168068-964664d93dc0
+pancake.jpg https://images.unsplash.com/photo-1528207776546-365bb710ee93
+
+Generated for this demo
+basil.webp — margherita feature and README cover background
+cuisines.webp — twelve individual cutouts in a 4 by 3 sprite
+food/pick0.jpg through food/pick11.jpg — twelve featured dishes in seed/specials.py order
+Original restaurant images are also used as representative photos for regular dishes.

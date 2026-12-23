@@ -1,0 +1,14 @@
+fastapi==0.141.1
+uvicorn==0.52.1
+websockets==16.0
+psycopg[binary]==3.3.10
+SQLAlchemy==2.1.10
+alembic==1.20.1
+redis==8.2.0
+aiokafka==0.15.0
+prometheus-client==0.26.0
+PyJWT==2.13.0
+httpx==0.28.1
+pydantic==2.13.4
+uvloop==0.22.1; platform_system != "Windows"
+httptools==0.7.1

@@ -1,0 +1,83 @@
+name: verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: localtest
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    env:
+      PYTHONPATH: backend:.
+      DATABASE_URL: postgresql://postgres:localtest@localhost:5432/postgres
+      REDIS_URL: redis://localhost:6379
+      JWT_SECRET: test-only-generated-key-length-32-characters
+      ADMIN_PASSWORD: SamplePass-234
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python scripts/repair.py --check
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -r backend/requirements.txt pytest ruff pip-audit
+      - run: ruff check backend tests seed simulator load-tests
+      - run: alembic upgrade head && python seed/seed_database.py && pytest -q tests
+      - run: cd frontend && npm ci && npm run build
+      - run: docker compose config -q && docker compose build api1 frontend
+      - run: pip-audit -r backend/requirements.txt
+        continue-on-error: true
+      - run: cd frontend && npm audit --audit-level=high
+        continue-on-error: true
+  distributed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: docker compose up -d --build nginx worker
+      - run: |
+          curl --retry 30 --retry-all-errors --retry-delay 3 -fsS http://localhost:8080/health
+          docker compose exec -T -e BASE_URL=http://nginx api1 python tests/live.py
+          python tests/assistant_browser.py
+          docker compose stop api2
+          curl --retry 5 --retry-all-errors -fsS http://localhost:8080/health
+      - if: always()
+        run: docker compose logs --tail=40
+  render-image:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: localtest
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: docker build -f backend/Dockerfile -t deliverymesh-render .
+      - name: Test the combined web service
+        run: |
+          docker run -d --network host --name render-check \
+            -e PORT=10000 -e DATABASE_URL=postgresql://postgres:localtest@127.0.0.1:5432/postgres \
+            -e REDIS_URL=redis://127.0.0.1:6379 -e JWT_SECRET=ci-ephemeral-signing-key-rotate-for-real-deployments \
+            -e ADMIN_PASSWORD=Local-Test-234 deliverymesh-render
+          curl --retry 45 --retry-all-errors --retry-delay 3 -fsS http://127.0.0.1:10000/health
+          python tests/render_browser.py
+      - if: always()
+        run: docker logs --tail 80 render-check

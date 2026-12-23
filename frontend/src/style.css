@@ -1,0 +1,547 @@
+@import "tailwindcss";
+:root {
+  font-family: "DM Sans Variable", sans-serif;
+  color: #20231f;
+  background: #fffefb;
+  --orange: #12503e;
+  --line: #e8e7e1;
+  --green: #146747;
+  --muted: #696b66;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+summary,
+select {
+  cursor: pointer;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 650;
+  transition: 0.18s;
+}
+button:hover {
+  color: var(--orange);
+}
+button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #88b6a4;
+}
+svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+h1,
+h2,
+h3,
+.brand {
+  font-family: "Manrope Variable", sans-serif;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+  line-height: 1.2;
+}
+h1 {
+  font-size: 38px;
+}
+h2 {
+  font-size: 26px;
+}
+h3 {
+  font-size: 18px;
+}
+p {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 4px 0;
+}
+small {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.container {
+  width: min(1180px, 91%);
+  margin: auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.bar,
+.row,
+.between,
+nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.between {
+  justify-content: space-between;
+}
+.wrap {
+  flex-wrap: wrap;
+}
+.bar {
+  height: 80px;
+  gap: 26px;
+}
+.brand {
+  font-size: 23px;
+  gap: 2px;
+}
+.brand img {
+  width: 40px;
+  margin-right: 7px;
+}
+.brand sup {
+  font-size: 12px;
+  color: var(--orange);
+  letter-spacing: 0;
+  top: -6px;
+}
+.place {
+  padding-left: 22px;
+  border-left: 1px solid var(--line);
+  height: 31px;
+}
+.place span {
+  white-space: nowrap;
+  max-width: 174px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.place svg:first-child,
+.selected,
+.link {
+  color: var(--orange);
+}
+.place svg:last-child {
+  width: 15px;
+}
+nav {
+  margin-left: auto;
+  gap: 26px;
+  height: 100%;
+}
+nav button {
+  height: 100%;
+  position: relative;
+}
+nav .selected:after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #12503e;
+  height: 3px;
+  content: "";
+}
+.circle,
+.heart {
+  height: 36px;
+  width: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: white;
+}
+.bag,
+.primary,
+.ai {
+  background: #12503e;
+  color: white;
+  border-radius: 12px;
+  padding: 12px 18px;
+  white-space: nowrap;
+}
+.bag {
+  background: #20251f;
+  padding: 11px 17px;
+}
+.bag span {
+  background: white;
+  color: #181b17;
+  padding: 0 5px;
+  min-width: 21px;
+  border-radius: 6px;
+}
+.bag:hover,
+.primary:hover,
+.ai:hover {
+  color: white;
+  background: #102f27;
+}
+.section {
+  margin: 34px 0;
+}
+.restaurants {
+  border-top: 1px solid var(--line);
+  padding-top: 30px;
+  scroll-margin: 16px;
+}
+.restaurants h2 small {
+  background: #f1f1eb;
+  padding: 4px 9px;
+  border-radius: 10px;
+  vertical-align: middle;
+}
+.pill,
+.outline,
+.qty {
+  border: 1px solid #dedfd9;
+  color: #383b35;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 550;
+  background: white;
+  padding: 9px 15px;
+  white-space: nowrap;
+  width: auto;
+}
+.pill svg {
+  width: 16px;
+}
+.on,
+.outline,
+.qty {
+  background: #f1f7f2;
+  color: #135440;
+  border-color: #acccbf;
+}
+.gridCards {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px 22px;
+}
+.shop {
+  position: relative;
+  min-width: 0;
+}
+.view {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+.photo {
+  position: relative;
+  margin-bottom: 14px;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 1.5;
+  background: #eee;
+}
+.photo img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: 0.35s;
+}
+.view:hover img {
+  transform: scale(1.05);
+}
+.heart {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: none;
+}
+.photo span,
+.rating,
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.photo span {
+  background: #fffffff5;
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  border-radius: 9px;
+  padding: 5px 9px;
+  font-size: 13px;
+  color: #20221d;
+}
+.photo svg,
+.rating svg {
+  width: 14px;
+  height: 14px;
+}
+.rating {
+  background: #e4f5e9;
+  color: #116341;
+  border-radius: 7px;
+  padding: 3px 7px;
+  font-size: 13px;
+}
+.shop p {
+  font-weight: 450;
+  font-size: 14px;
+}
+.status {
+  text-transform: capitalize;
+  color: var(--green);
+  font-weight: 650;
+  font-size: 14px;
+}
+.shade {
+  position: fixed;
+  inset: 0;
+  background: #13241d77;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(5px);
+}
+.modal,
+.panel {
+  padding: 26px;
+  background: white;
+  border-radius: 23px;
+  border: 1px solid var(--line);
+}
+.modal {
+  width: min(94vw, 550px);
+  max-height: 92dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 20px 70px #11282025;
+}
+.modal,
+.stack,
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.modal > * {
+  flex-shrink: 0;
+}
+.panel {
+  margin: 22px 0;
+}
+.line {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  justify-content: flex-start;
+}
+.line img {
+  width: 72px;
+  height: 68px;
+  border-radius: 13px;
+  object-fit: cover;
+}
+.line p {
+  font-size: 14px;
+  font-weight: 450;
+  overflow-wrap: anywhere;
+}
+.right {
+  text-align: right;
+}
+.grow {
+  min-width: 0;
+  flex: 1;
+}
+.sticky {
+  position: sticky;
+  bottom: 0;
+  box-shadow: 0 5px 25px #20150029;
+}
+.link {
+  align-self: flex-start;
+}
+.outline,
+.qty {
+  border-radius: 10px;
+  font-weight: 700;
+  padding: 9px 15px;
+}
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 5px;
+}
+.qty button {
+  font-size: 19px;
+  padding: 5px;
+}
+.toast {
+  position: fixed;
+  z-index: 999;
+  background: #232922;
+  color: white;
+  bottom: 7%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 13px 20px;
+  border-radius: 14px;
+  max-width: 90vw;
+  width: max-content;
+}
+.toast:hover {
+  color: white;
+}
+label {
+  font-size: 14px;
+  font-weight: 650;
+  display: block;
+  text-transform: capitalize;
+}
+input,
+select {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #d9dbd5;
+  width: 100%;
+  font-weight: 450;
+  background: white;
+}
+label input,
+label select {
+  margin-top: 5px;
+}
+input[type="checkbox"] {
+  width: auto;
+  accent-color: var(--orange);
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.map {
+  height: 235px;
+  isolation: isolate;
+  border-radius: 15px;
+  z-index: 0;
+}
+.leaflet-container svg {
+  height: revert-layer;
+  width: revert-layer;
+}
+.timeline {
+  border-left: 2px solid #a1cfb1;
+  padding-left: 14px;
+}
+.timeline p {
+  display: flex;
+  justify-content: space-between;
+  text-transform: capitalize;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 45px;
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+  .gridCards {
+    gap: 18px 12px;
+  }
+  .restaurants .row {
+    gap: 6px;
+  }
+  .pill {
+    font-size: 11px;
+    padding: 7px 8px;
+    gap: 4px;
+  }
+  .pill svg {
+    width: 13px;
+  }
+  .photo {
+    border-radius: 13px;
+    aspect-ratio: 1.14;
+    margin-bottom: 8px;
+  }
+  .shop h3 {
+    font-size: 15px;
+  }
+  .shop .between {
+    gap: 3px;
+  }
+  .shop p {
+    font-size: 12px;
+  }
+  .rating {
+    font-size: 11px;
+    padding: 3px;
+    gap: 1px;
+  }
+  .rating svg {
+    width: 11px;
+  }
+  .heart {
+    top: 7px;
+    right: 7px;
+    height: 28px;
+    width: 28px;
+  }
+  .heart svg {
+    width: 16px;
+  }
+  .photo span {
+    font-size: 11px;
+    bottom: 7px;
+    left: 7px;
+  }
+  .panel,
+  .modal {
+    padding: 18px;
+  }
+  .line {
+    gap: 9px;
+    font-size: 14px;
+  }
+  .line img {
+    width: 54px;
+    height: 54px;
+  }
+  .line small {
+    font-size: 11px;
+  }
+  .modal h2 {
+    font-size: 21px;
+  }
+  .outline {
+    padding: 8px 11px;
+  }
+  .map {
+    height: 205px;
+  }
+  .primary {
+    white-space: normal;
+  }
+  .modal .between {
+    flex-wrap: wrap;
+  }
+  .timeline p {
+    font-size: 13px;
+  }
+}
