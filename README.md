@@ -1,10 +1,21 @@
 <p align="center">
   <img src="docs/cover.jpg" width="100%" alt="DeliveryMesh AI — Multi-city ordering, dispatch and live tracking">
 </p>
+<p align="center">
+  <a href="https://deliverymesh-api-dm7429-niy0.onrender.com/">
+    <img src="https://img.shields.io/badge/LIVE_DEMO-Launch_DeliveryMesh_AI-059669?style=for-the-badge&logo=render&logoColor=white" alt="Live Demo">
+
+  </a>
+  <a href="https://deliverymesh-api-dm7429-niy0.onrender.com/docs">
+    <img src="https://img.shields.io/badge/API_DOCUMENTATION-Swagger-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="API Documentation">
+  </a>
+</p>
 
 <p align="center">
-  <a href="#run-locally">Local setup</a> &nbsp; / &nbsp;
-  <a href="#deploy-on-render">Render deployment</a> &nbsp; / &nbsp;
+  <a href="https://deliverymesh-api-dm7429-niy0.onrender.com/">Live Demo</a> &nbsp; / &nbsp;
+  <a href="#run-locally">Local Setup</a> &nbsp; / &nbsp;
+  
+  <a href="#deploy-on-render">Render Deployment</a> &nbsp; / &nbsp;
   <a href="#order-lifecycle">Architecture</a> &nbsp; / &nbsp;
   <a href="#assistant">Miso</a> &nbsp; / &nbsp;
   <a href="#verification">Verification</a>
